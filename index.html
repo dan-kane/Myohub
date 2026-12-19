@@ -85,35 +85,41 @@
   <!-- Full-screen Confetti Canvas (non-blocking) -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-  <!-- Encouraging Toast Container (positioned top-right so it never covers the mirror on the left) -->
+  <!-- Encouraging Toast Container (positioned top-right so it never covers the camera mouth area) -->
   <div id="toastContainer" class="fixed top-20 right-4 z-40 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
 
-  <!-- ==================== TOP HEADER BAR ==================== -->
+  <!-- Top Navigation & Status Bar -->
   <header class="w-full bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand + Active Child Profile Switcher -->
-      <div class="flex items-center gap-2.5 sm:gap-4">
-        <div class="flex items-center gap-2">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sunny to-coral flex items-center justify-center text-2xl shadow-sm shrink-0">
-            🌟
-          </div>
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">MyoBuddy</h1>
-            <p class="text-xs font-semibold text-slate-500 hidden md:block">Daily Practice Studio</p>
-          </div>
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sunny to-coral flex items-center justify-center text-2xl shadow-sm">
+          🌟
         </div>
-
-        <!-- Active Child Switcher Button -->
-        <button id="profileSwitcherBtn" onclick="openKidsModal()"
-          class="flex items-center gap-2 bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 px-3 py-1.5 rounded-2xl shadow-sm active:scale-95 transition">
-          <span id="headerChildAvatar" class="text-xl sm:text-2xl leading-none">🦄</span>
-          <span id="headerChildName" class="font-display font-bold text-slate-800 text-sm sm:text-base max-w-[110px] truncate">Add Child</span>
-          <span class="text-xs text-ocean font-extrabold">▼</span>
-        </button>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">MyoBuddy</h1>
+          <p class="text-xs font-semibold text-slate-500 hidden sm:block">Daily Practice Studio</p>
+        </div>
       </div>
 
-      <!-- Right Controls: Sound Toggle & My Progress -->
+      <!-- Right Status Pills & Controls -->
       <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Today's Stars -->
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-2xl shadow-sm" title="Exercises finished today">
+          <span class="text-lg">⭐</span>
+          <span class="font-display font-bold text-amber-700 text-sm sm:text-base">
+            <span id="todayStarsCount">0</span>/<span id="totalExercisesCount">4</span>
+          </span>
+        </div>
+
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1.5 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-2xl shadow-sm" title="Current day streak">
+          <span class="text-lg">🔥</span>
+          <span class="font-display font-bold text-orange-700 text-sm sm:text-base">
+            <span id="headerStreakCount">0</span> <span class="hidden sm:inline">day streak</span>
+          </span>
+        </div>
+
         <!-- Sound Toggle -->
         <button id="soundToggleBtn" onclick="toggleSound()" aria-label="Toggle Sound"
           class="p-2 sm:px-3 sm:py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition flex items-center gap-1.5 text-slate-700 font-bold text-sm">
@@ -121,22 +127,17 @@
           <span id="soundLabel" class="hidden md:inline">Sound On</span>
         </button>
 
-        <!-- My Progress Button with Active Child's Star & Streak Badges -->
+        <!-- My Progress Button -->
         <button onclick="openProgressModal()"
-          class="px-3 sm:px-4 py-2 rounded-2xl bg-ocean hover:bg-sky-700 active:scale-95 transition text-white font-display font-semibold text-sm sm:text-base shadow-sm flex items-center gap-2">
+          class="px-3.5 py-2 rounded-2xl bg-ocean hover:bg-sky-700 active:scale-95 transition text-white font-display font-semibold text-sm sm:text-base shadow-sm flex items-center gap-1.5">
           <span>📅</span>
-          <span class="hidden sm:inline">My Progress</span>
-          <span class="flex items-center gap-1 bg-white/20 px-2 py-0.5 rounded-xl text-xs sm:text-sm font-bold">
-            <span>⭐</span><span id="headerStarsCount">0</span>
-            <span class="mx-0.5 opacity-60">|</span>
-            <span>🔥</span><span id="headerStreakCount">0</span>
-          </span>
+          <span>My Progress</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN SPLIT-SCREEN WORKSPACE ==================== -->
+  <!-- Main Split-Screen Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-stretch">
 
     <!-- ==================== LEFT HALF: MIRROR CAMERA ==================== -->
@@ -152,7 +153,7 @@
         <div class="flex items-center gap-2">
           <button id="guideToggleBtn" onclick="toggleGuide()"
             class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-50 text-ocean border border-sky-200 hover:bg-sky-100 active:scale-95 transition">
-            🎯 Face Guide: <span id="guideStatusText">Off</span>
+            🎯 Guide: <span id="guideStatusText">Off</span>
           </button>
           <button id="cameraToggleBtn" onclick="toggleCamera()"
             class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
@@ -168,8 +169,10 @@
 
         <!-- Gentle Dashed Face & Mouth Centering Guide Overlay -->
         <div id="faceGuideOverlay" class="hidden absolute inset-0 pointer-events-none flex items-center justify-center">
-          <svg viewBox="0 0 300 360" class="w-4/5 max-w-[260px] h-auto opacity-80 drop-shadow">
+          <svg viewBox="0 0 300 360" class="w-4/5 max-w-[260px] h-auto opacity-75 drop-shadow">
+            <!-- Soft face oval -->
             <ellipse cx="150" cy="175" rx="95" ry="125" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="10 8" />
+            <!-- Gentle mouth centering box/oval -->
             <ellipse cx="150" cy="225" rx="46" ry="26" fill="none" stroke="#06D6A0" stroke-width="3" stroke-dasharray="6 6" />
             <text x="150" y="268" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="Nunito, sans-serif" font-weight="700">
               Center mouth here
@@ -182,7 +185,7 @@
           <div class="w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center text-4xl mb-4">
             🪞
           </div>
-          <h3 id="mirrorGreetingTitle" class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">Ready to watch your smile?</h3>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">Ready to watch your smile?</h3>
           <p class="text-sm sm:text-base text-slate-600 max-w-xs mb-5">
             Turn on the mirror camera so you can see your mouth while you practice.
           </p>
@@ -209,21 +212,21 @@
         </div>
       </div>
 
-      <!-- Privacy Note -->
+      <!-- Helpful tip below mirror -->
       <p class="text-xs text-slate-400 text-center mt-2.5 font-semibold">
         🔒 Your camera stays private on your device and is never recorded or saved.
       </p>
     </section>
 
-    <!-- ==================== RIGHT HALF: EXERCISES & TIMER ==================== -->
+    <!-- ==================== RIGHT HALF: INSTRUCTIONS & TIMER ==================== -->
     <section class="bg-white rounded-3xl shadow-md border-2 border-amber-100 p-4 sm:p-5 flex flex-col justify-between gap-4">
 
       <!-- Exercise Selector Pills -->
       <div>
         <div class="flex items-center justify-between mb-2">
-          <span id="todayExercisesLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Today's Exercises</span>
-          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
-            <span id="todayCompletedRatio">0/4</span> Done Today
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Today's Exercises</span>
+          <span id="placeholderBadge" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
+            Sample Plan
           </span>
         </div>
         <div id="exerciseTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -249,7 +252,7 @@
           </div>
           <!-- Completed Pill -->
           <div id="exerciseDoneBadge" class="hidden shrink-0 bg-tealio/20 text-teal-800 border border-tealio/40 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-1">
-            <span>✅</span> Done!
+            <span>⭐</span> Done!
           </div>
         </div>
 
@@ -264,7 +267,9 @@
         <!-- SVG Circular Countdown -->
         <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center shrink-0">
           <svg class="w-full h-full" viewBox="0 0 160 160">
+            <!-- Background Track -->
             <circle cx="80" cy="80" r="68" fill="none" stroke="#E2E8F0" stroke-width="12" />
+            <!-- Progress Ring -->
             <circle id="timerRing" class="timer-ring-circle" cx="80" cy="80" r="68" fill="none"
               stroke="#06D6A0" stroke-width="12" stroke-linecap="round"
               stroke-dasharray="427.256" stroke-dashoffset="0" />
@@ -303,16 +308,16 @@
             </button>
           </div>
 
-          <!-- Manual +1 Rep Button -->
-          <button onclick="manualAddRep()"
-            class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 active:scale-95 transition text-amber-900 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-sm">
-            <span>➕</span>
-            <span>+1 Rep</span>
+          <!-- Manual Done Button -->
+          <button id="manualDoneBtn" onclick="markExerciseCompleteManual()"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 active:scale-95 transition text-amber-900 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5">
+            <span>✅</span>
+            <span>I Finished This Exercise!</span>
           </button>
         </div>
       </div>
 
-      <!-- Next / Previous Exercise Footer -->
+      <!-- Next Exercise Quick Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-100">
         <button onclick="switchExercise(-1)"
           class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 active:scale-95 transition">
@@ -326,124 +331,14 @@
     </section>
   </main>
 
-  <!-- ==================== FIRST-TIME WELCOME SETUP MODAL ==================== -->
-  <div id="welcomeModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-sunny">
-      <div class="bg-gradient-to-r from-sunny/40 via-amber-50 to-skysoft p-6 text-center">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-white shadow-md flex items-center justify-center text-4xl mb-3">
-          🌟
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Welcome to MyoBuddy!</h2>
-        <p class="text-sm text-slate-600 font-semibold mt-1">
-          Let's add your first child to start tracking stars and streaks. You can add more kids anytime!
-        </p>
-      </div>
-
-      <form onsubmit="handleWelcomeSubmit(event)" class="p-6 space-y-5">
-        <div>
-          <label for="welcomeNameInput" class="block text-sm font-extrabold text-slate-700 mb-1.5">
-            Child's First Name
-          </label>
-          <input id="welcomeNameInput" type="text" maxlength="20" required autocomplete="off"
-            placeholder="e.g., Maya"
-            class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-ocean focus:outline-none text-lg font-bold text-slate-800 bg-sky-50/40" />
-          <p id="welcomeError" class="hidden text-xs font-bold text-coral mt-1">Please enter a first name.</p>
-        </div>
-
-        <div>
-          <label class="block text-sm font-extrabold text-slate-700 mb-2">
-            Pick a Fun Avatar
-          </label>
-          <div id="welcomeAvatarGrid" class="grid grid-cols-5 gap-2">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <button type="submit"
-          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-tealio to-ocean text-white font-display font-bold text-lg shadow-md hover:brightness-105 active:scale-95 transition">
-          Let's Practice! 🚀
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== SWITCH / MANAGE KIDS MODAL ==================== -->
-  <div id="kidsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden border-2 border-sky-100">
-      <!-- Modal Header -->
-      <div class="px-5 py-4 bg-gradient-to-r from-skysoft to-amber-50 border-b border-sky-100 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl">👧👦</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Switch / Manage Kids</h2>
-        </div>
-        <button onclick="closeKidsModal()"
-          class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 text-slate-600 font-bold text-lg shadow-sm flex items-center justify-center active:scale-95 transition">
-          ✕
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-5 overflow-y-auto space-y-5">
-        <!-- Kids Cards Grid -->
-        <div>
-          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Tap a child to switch</p>
-          <div id="kidsListGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Inline Add Another Child Section -->
-        <div class="bg-skysoft/60 border-2 border-dashed border-sky-200 rounded-2xl p-4">
-          <button id="showAddKidFormBtn" onclick="toggleAddKidForm(true)"
-            class="w-full py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-ocean font-display font-bold text-base shadow-sm active:scale-95 transition flex items-center justify-center gap-2">
-            <span>➕</span>
-            <span>Add Another Child</span>
-          </button>
-
-          <form id="addKidForm" onsubmit="handleAddKidSubmit(event)" class="hidden space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-lg text-slate-800">Add a New Child</h3>
-              <button type="button" onclick="toggleAddKidForm(false)" class="text-xs font-bold text-slate-500 hover:text-slate-700">
-                Cancel
-              </button>
-            </div>
-
-            <div>
-              <label for="newKidNameInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
-                First Name Only
-              </label>
-              <input id="newKidNameInput" type="text" maxlength="20" required autocomplete="off"
-                placeholder="e.g., Leo"
-                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-200 focus:border-ocean focus:outline-none font-bold text-slate-800 bg-white" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Choose Avatar
-              </label>
-              <div id="addKidAvatarGrid" class="grid grid-cols-5 gap-2">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-
-            <button type="submit"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-tealio to-ocean text-white font-display font-bold text-base shadow-sm hover:brightness-105 active:scale-95 transition">
-              Save & Switch to Child ✨
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MY PROGRESS MODAL (PER CHILD) ==================== -->
+  <!-- ==================== MY PROGRESS MODAL ==================== -->
   <div id="progressModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border-2 border-sky-100">
       <!-- Modal Header -->
       <div class="px-5 py-4 bg-gradient-to-r from-skysoft to-amber-50 border-b border-sky-100 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span id="progressModalAvatar" class="text-3xl">🦄</span>
-          <h2 id="progressModalTitle" class="text-xl sm:text-2xl font-bold text-slate-800">My Progress</h2>
+          <span class="text-2xl">🏆</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">My Progress</h2>
         </div>
         <button onclick="closeProgressModal()"
           class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 text-slate-600 font-bold text-lg shadow-sm flex items-center justify-center active:scale-95 transition">
@@ -460,30 +355,23 @@
             <div id="modalStreak" class="font-display text-2xl sm:text-3xl font-bold text-orange-700">0</div>
             <div class="text-xs font-bold text-orange-800/80">Day Streak</div>
           </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
+            <div class="text-2xl mb-1">📅</div>
+            <div id="modalTotalDays" class="font-display text-2xl sm:text-3xl font-bold text-ocean">0</div>
+            <div class="text-xs font-bold text-sky-900/80">Days Practiced</div>
+          </div>
           <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
             <div class="text-2xl mb-1">⭐</div>
-            <div id="modalTotalStars" class="font-display text-2xl sm:text-3xl font-bold text-amber-700">0</div>
-            <div class="text-xs font-bold text-amber-900/80">Total Stars</div>
-          </div>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center">
-            <div class="text-2xl mb-1">✅</div>
-            <div id="modalTodayDone" class="font-display text-2xl sm:text-3xl font-bold text-ocean">0/4</div>
-            <div class="text-xs font-bold text-sky-900/80">Done Today</div>
+            <div id="modalTotalExercises" class="font-display text-2xl sm:text-3xl font-bold text-amber-700">0</div>
+            <div class="text-xs font-bold text-amber-900/80">Exercises Done</div>
           </div>
         </div>
 
-        <!-- Monthly Star Calendar with Navigation -->
+        <!-- Current Month Visual Calendar -->
         <div>
           <div class="flex items-center justify-between mb-3">
-            <button onclick="changeCalendarMonth(-1)"
-              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm active:scale-95 transition">
-              ← Prev
-            </button>
             <h3 id="calendarMonthTitle" class="text-lg font-bold text-slate-800">Month Year</h3>
-            <button onclick="changeCalendarMonth(1)"
-              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm active:scale-95 transition">
-              Next →
-            </button>
+            <span class="text-xs font-bold text-slate-500">⭐ = Practiced</span>
           </div>
           <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-extrabold text-slate-400 mb-1.5">
             <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
@@ -493,26 +381,26 @@
           </div>
         </div>
 
-        <!-- Recent Activity Log -->
+        <!-- Recent History Log -->
         <div>
-          <h3 class="text-lg font-bold text-slate-800 mb-2">Recent Activity</h3>
-          <div id="historyLogList" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+          <h3 class="text-lg font-bold text-slate-800 mb-2">Recent History</h3>
+          <div id="historyLogList" class="space-y-2 max-h-48 overflow-y-auto pr-1">
             <!-- Populated dynamically -->
           </div>
         </div>
 
-        <!-- Clear Active Child's Progress (Inline Confirmation) -->
+        <!-- Subtle Clear Test Data Section (Inline Confirmation, no confirm()) -->
         <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs text-slate-400 font-semibold">Saved privately on this device</span>
+          <span class="text-xs text-slate-400 font-semibold">Saved locally on this device</span>
           <div id="clearDataInitial">
             <button onclick="showClearConfirm()" class="text-xs font-bold text-slate-400 hover:text-coral underline transition">
-              Reset this child's progress
+              Clear test data
             </button>
           </div>
           <div id="clearDataConfirm" class="hidden flex items-center gap-2 bg-red-50 px-3 py-1.5 rounded-xl border border-red-200">
-            <span class="text-xs font-bold text-red-700">Clear all stars for this child?</span>
-            <button onclick="clearActiveChildProgress()" class="px-2.5 py-1 rounded-lg bg-coral text-white text-xs font-bold hover:brightness-95">
-              Yes, Reset
+            <span class="text-xs font-bold text-red-700">Reset all saved stars?</span>
+            <button onclick="clearAllProgress()" class="px-2.5 py-1 rounded-lg bg-coral text-white text-xs font-bold hover:brightness-95">
+              Yes, Clear
             </button>
             <button onclick="hideClearConfirm()" class="px-2.5 py-1 rounded-lg bg-white text-slate-600 text-xs font-bold border border-slate-200">
               Cancel
@@ -528,17 +416,18 @@
     /**
      * =========================================================================
      * SAMPLE PLACEHOLDER EXERCISES
-     * Swap in your therapist's exact exercises here anytime!
+     * Replace or edit the items in this array whenever you're ready to add
+     * the therapist's exact exercises!
      * =========================================================================
      */
     const EXERCISES = [
       {
         id: 'tongue-spot-hold',
-        title: 'Tongue Spot Hold',
+        name: 'Tongue Spot Hold',
         emoji: '👅',
         holdSeconds: 5,
         reps: 5,
-        instructions: [
+        steps: [
           'Find your "magic spot" right behind your top front teeth.',
           'Press the tip of your tongue gently onto the spot.',
           'Keep your lips relaxed and hold until the chime rings!'
@@ -546,11 +435,11 @@
       },
       {
         id: 'smile-and-ooh',
-        title: 'Smile & Ooh',
+        name: 'Smile & Ooh',
         emoji: '😁',
         holdSeconds: 4,
         reps: 6,
-        instructions: [
+        steps: [
           'Make a big, wide cheese smile in the mirror.',
           'Now pucker your lips into a big round "Ooh" shape.',
           'Hold your "Ooh" nice and steady until the timer finishes!'
@@ -558,11 +447,11 @@
       },
       {
         id: 'tongue-clicks',
-        title: 'Tongue Clicks',
+        name: 'Tongue Clicks',
         emoji: '🐴',
         holdSeconds: 3,
         reps: 5,
-        instructions: [
+        steps: [
           'Suction your whole tongue flat up to the roof of your mouth.',
           'Open your jaw wide while keeping your tongue stuck up.',
           'Pop it down to make a loud horse-trot "CLICK!"'
@@ -570,11 +459,11 @@
       },
       {
         id: 'cheek-puff-hold',
-        title: 'Cheek Puff Hold',
+        name: 'Cheek Puff Hold',
         emoji: '🐡',
         holdSeconds: 5,
         reps: 4,
-        instructions: [
+        steps: [
           'Close your lips tight so no air can escape.',
           'Puff both cheeks out big like a pufferfish!',
           'Hold the air in your cheeks until the chime rings.'
@@ -584,60 +473,44 @@
 
     /**
      * =========================================================================
-     * AVATAR OPTIONS & PERSONALIZED ENCOURAGEMENT MESSAGES
+     * ENCOURAGING MESSAGES
      * =========================================================================
      */
-    const AVATARS = ['🦄', '🦖', '🦁', '🐼', '🦋', '🚀', '🐙', '🦊', '🌟', '🐸'];
-
     const MESSAGES = {
       start: [
-        "You've got this, {name}! 💪",
-        "Awesome focus, {name}! 👀",
-        "Let's do this, {name}! 🌟"
+        "You've got this! 💪",
+        "Awesome focus! 👀",
+        "Let's do this, superstar! 🌟",
+        "Great start! Keep going! 🚀"
       ],
       repDone: [
-        "Way to go, {name}! 🎉",
-        "You're doing amazing, {name}! ✨",
-        "Super smooth, {name}! 👏",
-        "Keep it up, {name}! 🌈"
+        "Way to go! 🎉",
+        "Nice job! Keep it up! ✨",
+        "Super smooth! 👏",
+        "You're doing amazing! 🌈"
       ],
-      almostThere: [
-        "Almost there, {name}! ⭐",
-        "Just one more, {name}! You got this! 🚀"
+      halfway: [
+        "Halfway there, superstar! ⭐",
+        "You're halfway done! Woohoo! 🎈",
+        "Halfway! Look at you go! 🌟"
       ],
       exerciseComplete: [
-        "You nailed it, {name}! 🏆",
-        "Superstar work, {name}! ⭐",
-        "Boom! Another star for {name}! 🌟"
+        "You nailed it! 🏆",
+        "Exercise complete! Superstar! 🌟",
+        "Boom! Another star earned! ⭐"
       ],
       allDone: [
-        "ALL EXERCISES DONE TODAY, {name}! 🎊🏆",
-        "AMAZING JOB, {name}! Every single one finished! 🌟🎉"
+        "ALL EXERCISES DONE TODAY! 🎊🏆",
+        "AMAZING! You finished every single one! 🌟🎉"
       ]
     };
 
     /**
      * =========================================================================
-     * MULTI-CHILD STORAGE & APP STATE
+     * APP STATE & STORAGE
      * =========================================================================
      */
-    const STORAGE_KEY = 'myobuddy_profiles_v2';
-
-    // Data shape:
-    // {
-    //   activeChildId: "child_123",
-    //   children: [
-    //     {
-    //       id: "child_123",
-    //       name: "Maya",
-    //       avatar: "🦄",
-    //       dailyCompleted: { "YYYY-MM-DD": ["tongue-spot-hold", ...] },
-    //       history: [ { exerciseId, title, emoji, timestamp } ]
-    //     }
-    //   ]
-    // }
-    let appData = loadAppData();
-
+    const STORAGE_KEY = 'myobuddy_progress_v1';
     let currentExerciseIndex = 0;
     let timeRemaining = EXERCISES[0].holdSeconds;
     let currentRep = 0;
@@ -648,63 +521,83 @@
     let mediaStream = null;
     let audioCtx = null;
 
-    // UI selection state for avatar pickers & calendar month
-    let selectedWelcomeAvatar = AVATARS[0];
-    let selectedAddKidAvatar = AVATARS[1];
-    let pendingDeleteChildId = null;
-    let calendarViewDate = new Date();
-
-    function loadAppData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.children)) {
-            return parsed;
-          }
-        }
-      } catch (e) {
-        console.error('Error loading MyoBuddy data:', e);
-      }
-      return { activeChildId: null, children: [] };
-    }
-
-    function saveAppData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        console.error('Error saving MyoBuddy data:', e);
-      }
-    }
-
-    function getActiveChild() {
-      if (!appData.children.length) return null;
-      let found = appData.children.find(c => c.id === appData.activeChildId);
-      if (!found) {
-        found = appData.children[0];
-        appData.activeChildId = found.id;
-        saveAppData();
-      }
-      return found;
-    }
+    // Progress structure: { "YYYY-MM-DD": ["tongue-spot-hold", ...] }
+    let progressData = loadProgress();
 
     function getTodayKey() {
       const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function getChildStreak(child) {
-      if (!child || !child.dailyCompleted) return 0;
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        console.error('Could not load progress:', e);
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+      } catch (e) {
+        console.error('Could not save progress:', e);
+      }
+    }
+
+    function isExerciseCompletedToday(exerciseId) {
+      const today = getTodayKey();
+      return Array.isArray(progressData[today]) && progressData[today].includes(exerciseId);
+    }
+
+    function recordExerciseCompletion(exerciseId) {
+      const today = getTodayKey();
+      if (!Array.isArray(progressData[today])) {
+        progressData[today] = [];
+      }
+      const alreadyDone = progressData[today].includes(exerciseId);
+      if (!alreadyDone) {
+        progressData[today].push(exerciseId);
+        saveProgress();
+      }
+      updateHeaderStats();
+      renderExerciseTabs();
+      renderCurrentExerciseDoneState();
+
+      // Check if all exercises are now done today
+      const allCompleted = EXERCISES.every(ex => progressData[today].includes(ex.id));
+      if (allCompleted && !alreadyDone) {
+        showToast(pickRandom(MESSAGES.allDone), 'bg-gradient-to-r from-sunny to-coral text-white');
+        playCelebrationChime();
+        launchConfetti(140);
+      } else {
+        showToast(pickRandom(MESSAGES.exerciseComplete), 'bg-gradient-to-r from-tealio to-ocean text-white');
+        playCelebrationChime();
+        launchConfetti(80);
+      }
+    }
+
+    function calculateStreak() {
       let streak = 0;
       const checkDate = new Date();
+      // If nothing done today yet, start checking from yesterday so streak isn't prematurely 0
       const todayKey = getTodayKey();
-      const hasToday = Array.isArray(child.dailyCompleted[todayKey]) && child.dailyCompleted[todayKey].length > 0;
+      const hasToday = Array.isArray(progressData[todayKey]) && progressData[todayKey].length > 0;
       if (!hasToday) {
         checkDate.setDate(checkDate.getDate() - 1);
       }
+
       while (true) {
-        const key = `${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, '0')}-${String(checkDate.getDate()).padStart(2, '0')}`;
-        if (Array.isArray(child.dailyCompleted[key]) && child.dailyCompleted[key].length > 0) {
+        const y = checkDate.getFullYear();
+        const m = String(checkDate.getMonth() + 1).padStart(2, '0');
+        const d = String(checkDate.getDate()).padStart(2, '0');
+        const key = `${y}-${m}-${d}`;
+        if (Array.isArray(progressData[key]) && progressData[key].length > 0) {
           streak++;
           checkDate.setDate(checkDate.getDate() - 1);
         } else {
@@ -712,239 +605,6 @@
         }
       }
       return streak;
-    }
-
-    function getChildTotalStars(child) {
-      if (!child || !child.dailyCompleted) return 0;
-      return Object.values(child.dailyCompleted).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
-    }
-
-    function isExerciseDoneToday(child, exerciseId) {
-      if (!child || !child.dailyCompleted) return false;
-      const today = getTodayKey();
-      return Array.isArray(child.dailyCompleted[today]) && child.dailyCompleted[today].includes(exerciseId);
-    }
-
-    /**
-     * =========================================================================
-     * CHILD PROFILE MANAGEMENT (WELCOME & SWITCH/MANAGE MODALS)
-     * =========================================================================
-     */
-    function renderAvatarPicker(containerId, selectedEmoji, onSelect) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = '';
-      AVATARS.forEach(emoji => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isSelected = emoji === selectedEmoji;
-        btn.className = `h-12 rounded-2xl text-2xl flex items-center justify-center border-2 transition active:scale-95 ${
-          isSelected
-            ? 'bg-amber-100 border-sunny scale-105 shadow-sm'
-            : 'bg-slate-50 border-slate-200 hover:bg-sky-50'
-        }`;
-        btn.textContent = emoji;
-        btn.onclick = () => {
-          onSelect(emoji);
-          renderAvatarPicker(containerId, emoji, onSelect);
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function openWelcomeModal() {
-      selectedWelcomeAvatar = AVATARS[0];
-      document.getElementById('welcomeNameInput').value = '';
-      document.getElementById('welcomeError').classList.add('hidden');
-      renderAvatarPicker('welcomeAvatarGrid', selectedWelcomeAvatar, (emoji) => {
-        selectedWelcomeAvatar = emoji;
-      });
-      document.getElementById('welcomeModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('welcomeNameInput').focus(), 100);
-    }
-
-    function handleWelcomeSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('welcomeNameInput');
-      const name = input.value.trim();
-      if (!name) {
-        document.getElementById('welcomeError').classList.remove('hidden');
-        return;
-      }
-      createChildProfile(name, selectedWelcomeAvatar);
-      document.getElementById('welcomeModal').classList.add('hidden');
-      refreshAllUI();
-      showToast(`Welcome, ${name}! Let's have fun! 🌟`, 'bg-gradient-to-r from-tealio to-ocean text-white');
-    }
-
-    function createChildProfile(name, avatar) {
-      const newChild = {
-        id: 'child_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        name: name,
-        avatar: avatar,
-        dailyCompleted: {},
-        history: []
-      };
-      appData.children.push(newChild);
-      appData.activeChildId = newChild.id;
-      saveAppData();
-      return newChild;
-    }
-
-    function openKidsModal() {
-      pendingDeleteChildId = null;
-      toggleAddKidForm(false);
-      renderKidsList();
-      document.getElementById('kidsModal').classList.remove('hidden');
-    }
-
-    function closeKidsModal() {
-      // Only allow closing if at least one child exists
-      if (appData.children.length === 0) return;
-      document.getElementById('kidsModal').classList.add('hidden');
-    }
-
-    function toggleAddKidForm(show) {
-      const btn = document.getElementById('showAddKidFormBtn');
-      const form = document.getElementById('addKidForm');
-      if (show) {
-        btn.classList.add('hidden');
-        form.classList.remove('hidden');
-        document.getElementById('newKidNameInput').value = '';
-        selectedAddKidAvatar = AVATARS[appData.children.length % AVATARS.length];
-        renderAvatarPicker('addKidAvatarGrid', selectedAddKidAvatar, (emoji) => {
-          selectedAddKidAvatar = emoji;
-        });
-        setTimeout(() => document.getElementById('newKidNameInput').focus(), 80);
-      } else {
-        form.classList.add('hidden');
-        btn.classList.remove('hidden');
-      }
-    }
-
-    function handleAddKidSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('newKidNameInput');
-      const name = input.value.trim();
-      if (!name) return;
-
-      createChildProfile(name, selectedAddKidAvatar);
-      toggleAddKidForm(false);
-      closeKidsModal();
-      pauseTimer();
-      currentRep = 0;
-      timeRemaining = EXERCISES[currentExerciseIndex].holdSeconds;
-      refreshAllUI();
-      showToast(`Switched to ${name}! 🌟`, 'bg-ocean text-white');
-    }
-
-    function switchToChild(childId) {
-      if (appData.activeChildId === childId) {
-        closeKidsModal();
-        return;
-      }
-      appData.activeChildId = childId;
-      saveAppData();
-      pauseTimer();
-      currentRep = 0;
-      timeRemaining = EXERCISES[currentExerciseIndex].holdSeconds;
-      closeKidsModal();
-      refreshAllUI();
-      const child = getActiveChild();
-      if (child) {
-        showToast(`Hi ${child.name}! Ready to practice? ${child.avatar}`, 'bg-ocean text-white');
-      }
-    }
-
-    function requestDeleteChild(event, childId) {
-      event.stopPropagation();
-      pendingDeleteChildId = childId;
-      renderKidsList();
-    }
-
-    function cancelDeleteChild(event) {
-      event.stopPropagation();
-      pendingDeleteChildId = null;
-      renderKidsList();
-    }
-
-    function confirmDeleteChild(event, childId) {
-      event.stopPropagation();
-      appData.children = appData.children.filter(c => c.id !== childId);
-      pendingDeleteChildId = null;
-
-      if (appData.activeChildId === childId) {
-        appData.activeChildId = appData.children.length ? appData.children[0].id : null;
-      }
-      saveAppData();
-
-      if (appData.children.length === 0) {
-        document.getElementById('kidsModal').classList.add('hidden');
-        openWelcomeModal();
-      } else {
-        renderKidsList();
-        refreshAllUI();
-      }
-    }
-
-    function renderKidsList() {
-      const grid = document.getElementById('kidsListGrid');
-      grid.innerHTML = '';
-
-      appData.children.forEach(child => {
-        const isActive = child.id === appData.activeChildId;
-        const streak = getChildStreak(child);
-        const stars = getChildTotalStars(child);
-        const isConfirmingDelete = pendingDeleteChildId === child.id;
-
-        const card = document.createElement('div');
-        card.onclick = () => switchToChild(child.id);
-        card.className = `cursor-pointer rounded-2xl p-3.5 border-2 transition flex flex-col justify-between gap-2 ${
-          isActive
-            ? 'bg-amber-50 border-sunny shadow-sm'
-            : 'bg-slate-50 border-slate-200 hover:bg-sky-50 hover:border-sky-200'
-        }`;
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl shrink-0">
-                ${child.avatar}
-              </div>
-              <div class="min-w-0">
-                <div class="font-display font-bold text-lg text-slate-800 truncate">${escapeHtml(child.name)}</div>
-                <div class="text-xs font-bold text-slate-500 flex items-center gap-2">
-                  <span>🔥 ${streak}d</span>
-                  <span>⭐ ${stars}</span>
-                </div>
-              </div>
-            </div>
-            ${isActive ? '<span class="text-xs font-extrabold bg-tealio/20 text-teal-800 px-2.5 py-1 rounded-full shrink-0">Active</span>' : ''}
-          </div>
-
-          <div class="flex items-center justify-end pt-1 border-t border-slate-200/60">
-            ${isConfirmingDelete ? `
-              <div class="flex items-center gap-1.5 w-full justify-between bg-red-50 px-2.5 py-1.5 rounded-xl border border-red-200">
-                <span class="text-xs font-bold text-red-700">Delete?</span>
-                <div class="flex gap-1.5">
-                  <button onclick="confirmDeleteChild(event, '${child.id}')" class="px-2.5 py-1 rounded-lg bg-coral text-white text-xs font-bold">Yes</button>
-                  <button onclick="cancelDeleteChild(event)" class="px-2.5 py-1 rounded-lg bg-white text-slate-600 text-xs font-bold border border-slate-200">No</button>
-                </div>
-              </div>
-            ` : `
-              <button onclick="requestDeleteChild(event, '${child.id}')" class="text-xs font-bold text-slate-400 hover:text-coral transition px-2 py-0.5">
-                🗑️ Remove
-              </button>
-            `}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
     }
 
     /**
@@ -955,14 +615,16 @@
     function initAudio() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
     }
 
-    function playStartChime() {
+    function playGentleChime() {
       if (!isSoundEnabled) return;
       try {
         initAudio();
@@ -971,37 +633,20 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(554.37, now + 0.1);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.15, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.25);
-      } catch (e) {}
-    }
+        osc.frequency.setValueAtTime(587.33, now); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
 
-    function playRepChime() {
-      if (!isSoundEnabled) return;
-      try {
-        initAudio();
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.5);
-      } catch (e) {}
+        osc.stop(now + 0.55);
+      } catch (e) {
+        // Ignore audio errors
+      }
     }
 
     function playCelebrationChime() {
@@ -1009,29 +654,33 @@
       try {
         initAudio();
         if (!audioCtx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.50];
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
         notes.forEach((freq, i) => {
           const now = audioCtx.currentTime + i * 0.1;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now);
+
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.exponentialRampToValueAtTime(0.18, now + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
           osc.stop(now + 0.45);
         });
-      } catch (e) {}
+      } catch (e) {
+        // Ignore audio errors
+      }
     }
 
     function toggleSound() {
       isSoundEnabled = !isSoundEnabled;
       document.getElementById('soundIcon').textContent = isSoundEnabled ? '🔊' : '🔇';
       document.getElementById('soundLabel').textContent = isSoundEnabled ? 'Sound On' : 'Muted';
-      if (isSoundEnabled) playStartChime();
+      if (isSoundEnabled) playGentleChime();
     }
 
     /**
@@ -1063,6 +712,7 @@
         errorOverlay.classList.add('hidden');
         document.getElementById('cameraBtnText').textContent = 'Turn Off';
       } catch (err) {
+        console.warn('Camera error:', err);
         startOverlay.classList.add('hidden');
         errorOverlay.classList.remove('hidden');
         if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
@@ -1087,68 +737,54 @@
     }
 
     function toggleCamera() {
-      if (mediaStream) stopCamera();
-      else startCamera();
+      if (mediaStream) {
+        stopCamera();
+      } else {
+        startCamera();
+      }
     }
 
     function toggleGuide() {
       isGuideVisible = !isGuideVisible;
-      document.getElementById('faceGuideOverlay').classList.toggle('hidden', !isGuideVisible);
-      document.getElementById('guideStatusText').textContent = isGuideVisible ? 'On' : 'Off';
+      const overlay = document.getElementById('faceGuideOverlay');
+      const statusText = document.getElementById('guideStatusText');
+      if (isGuideVisible) {
+        overlay.classList.remove('hidden');
+        statusText.textContent = 'On';
+      } else {
+        overlay.classList.add('hidden');
+        statusText.textContent = 'Off';
+      }
     }
 
     /**
      * =========================================================================
-     * EXERCISES, TIMER & REP TRACKING
+     * EXERCISES & INTERACTIVE TIMER
      * =========================================================================
      */
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 68;
-
-    function refreshAllUI() {
-      const child = getActiveChild();
-      if (child) {
-        document.getElementById('headerChildAvatar').textContent = child.avatar;
-        document.getElementById('headerChildName').textContent = child.name;
-        document.getElementById('mirrorGreetingTitle').textContent = `Ready to watch your smile, ${child.name}?`;
-        document.getElementById('todayExercisesLabel').textContent = `${child.name}'s Exercises`;
-
-        const today = getTodayKey();
-        const doneToday = Array.isArray(child.dailyCompleted[today]) ? child.dailyCompleted[today].length : 0;
-        document.getElementById('todayCompletedRatio').textContent = `${doneToday}/${EXERCISES.length}`;
-        document.getElementById('headerStarsCount').textContent = getChildTotalStars(child);
-        document.getElementById('headerStreakCount').textContent = getChildStreak(child);
-      }
-
-      renderExerciseTabs();
-      renderCurrentExercise();
-    }
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 68; // ~427.256
 
     function renderExerciseTabs() {
       const container = document.getElementById('exerciseTabs');
-      const child = getActiveChild();
       container.innerHTML = '';
 
       EXERCISES.forEach((ex, idx) => {
         const isActive = idx === currentExerciseIndex;
-        const isDone = isExerciseDoneToday(child, ex.id);
+        const isDone = isExerciseCompletedToday(ex.id);
         const btn = document.createElement('button');
         btn.onclick = () => selectExercise(idx);
         btn.className = `relative p-2.5 rounded-2xl border-2 text-left transition active:scale-95 flex flex-col justify-between gap-1 ${
           isActive
             ? 'bg-amber-50 border-sunny shadow-sm'
-            : isDone
-              ? 'bg-emerald-50/70 border-tealio/40 hover:bg-emerald-50'
-              : 'bg-slate-50 border-transparent hover:bg-slate-100'
+            : 'bg-slate-50 border-transparent hover:bg-slate-100'
         }`;
 
         btn.innerHTML = `
           <div class="flex items-center justify-between w-full">
             <span class="text-xl">${ex.emoji}</span>
-            ${isDone
-              ? '<span class="text-sm" title="Completed today">✅</span>'
-              : '<span class="w-4 h-4 rounded-full border-2 border-slate-200"></span>'}
+            ${isDone ? '<span class="text-sm" title="Completed today">⭐</span>' : '<span class="w-4 h-4 rounded-full border-2 border-slate-200"></span>'}
           </div>
-          <div class="text-xs font-bold text-slate-700 leading-tight line-clamp-2">${ex.title}</div>
+          <div class="text-xs font-bold text-slate-700 leading-tight line-clamp-2">${ex.name}</div>
         `;
         container.appendChild(btn);
       });
@@ -1160,23 +796,17 @@
       const ex = EXERCISES[currentExerciseIndex];
       timeRemaining = ex.holdSeconds;
       currentRep = 0;
-      renderExerciseTabs();
-      renderCurrentExercise();
-    }
-
-    function renderCurrentExercise() {
-      const ex = EXERCISES[currentExerciseIndex];
-      const child = getActiveChild();
 
       document.getElementById('exerciseEmoji').textContent = ex.emoji;
-      document.getElementById('exerciseTitle').textContent = ex.title;
+      document.getElementById('exerciseTitle').textContent = ex.name;
       document.getElementById('exerciseMeta').textContent = `Hold for ${ex.holdSeconds} sec • ${ex.reps} reps`;
-      document.getElementById('exerciseSteps').innerHTML = ex.instructions.map(step => `<li>${step}</li>`).join('');
+
+      const stepsEl = document.getElementById('exerciseSteps');
+      stepsEl.innerHTML = ex.steps.map(step => `<li>${step}</li>`).join('');
+
       document.getElementById('targetRepDisplay').textContent = ex.reps;
-
-      const isDone = isExerciseDoneToday(child, ex.id);
-      document.getElementById('exerciseDoneBadge').classList.toggle('hidden', !isDone);
-
+      renderExerciseTabs();
+      renderCurrentExerciseDoneState();
       updateTimerUI();
       renderRepDots();
     }
@@ -1184,6 +814,17 @@
     function switchExercise(delta) {
       const nextIndex = (currentExerciseIndex + delta + EXERCISES.length) % EXERCISES.length;
       selectExercise(nextIndex);
+    }
+
+    function renderCurrentExerciseDoneState() {
+      const ex = EXERCISES[currentExerciseIndex];
+      const isDone = isExerciseCompletedToday(ex.id);
+      const badge = document.getElementById('exerciseDoneBadge');
+      if (isDone) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
     }
 
     function renderRepDots() {
@@ -1195,7 +836,7 @@
       for (let i = 1; i <= ex.reps; i++) {
         const dot = document.createElement('div');
         const filled = i <= currentRep;
-        dot.className = `w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+        dot.className = `w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
           filled
             ? 'bg-sunny text-amber-900 scale-110 shadow-sm'
             : 'bg-slate-100 text-slate-400 border border-slate-200'
@@ -1214,6 +855,7 @@
       const ring = document.getElementById('timerRing');
       ring.style.strokeDashoffset = offset;
 
+      // Color shift as timer gets close to 0
       if (timeRemaining <= 1 && isTimerRunning) {
         ring.style.stroke = '#FFD166';
       } else if (isTimerRunning) {
@@ -1224,9 +866,12 @@
     }
 
     function toggleTimer() {
-      initAudio();
-      if (isTimerRunning) pauseTimer();
-      else startTimer();
+      initAudio(); // unlock audio on user tap
+      if (isTimerRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
     }
 
     function startTimer() {
@@ -1243,17 +888,17 @@
       document.getElementById('startPauseIcon').textContent = '⏸️';
       document.getElementById('startPauseText').textContent = 'Pause';
       updateTimerUI();
-      playStartChime();
 
       if (currentRep === 0 && timeRemaining === ex.holdSeconds) {
-        showPersonalizedToast(MESSAGES.start, 'bg-ocean text-white');
+        showToast(pickRandom(MESSAGES.start), 'bg-ocean text-white');
       }
 
       timerInterval = setInterval(() => {
         timeRemaining--;
         updateTimerUI();
+
         if (timeRemaining <= 0) {
-          completeOneRep();
+          handleHoldFinished();
         }
       }, 1000);
     }
@@ -1271,84 +916,54 @@
 
     function resetTimer() {
       pauseTimer();
-      timeRemaining = EXERCISES[currentExerciseIndex].holdSeconds;
+      const ex = EXERCISES[currentExerciseIndex];
+      timeRemaining = ex.holdSeconds;
       updateTimerUI();
     }
 
-    function manualAddRep() {
-      initAudio();
-      completeOneRep();
-    }
-
-    function completeOneRep() {
+    function handleHoldFinished() {
       pauseTimer();
       const ex = EXERCISES[currentExerciseIndex];
       currentRep++;
       renderRepDots();
-      timeRemaining = ex.holdSeconds;
-      updateTimerUI();
 
       if (currentRep >= ex.reps) {
-        recordExerciseCompletion(ex);
+        // Exercise completed!
+        timeRemaining = ex.holdSeconds;
+        updateTimerUI();
+        recordExerciseCompletion(ex.id);
       } else {
-        playRepChime();
-        if (currentRep === ex.reps - 1) {
-          showPersonalizedToast(MESSAGES.almostThere, 'bg-amber-400 text-amber-950');
+        // Rep completed
+        playGentleChime();
+        timeRemaining = ex.holdSeconds;
+        updateTimerUI();
+
+        const halfwayPoint = Math.ceil(ex.reps / 2);
+        if (currentRep === halfwayPoint && ex.reps >= 4) {
+          showToast(pickRandom(MESSAGES.halfway), 'bg-amber-400 text-amber-950');
         } else {
-          showPersonalizedToast(MESSAGES.repDone, 'bg-tealio text-teal-950');
+          showToast(pickRandom(MESSAGES.repDone), 'bg-tealio text-teal-950');
         }
       }
     }
 
-    function recordExerciseCompletion(exercise) {
-      const child = getActiveChild();
-      if (!child) return;
-
-      const today = getTodayKey();
-      if (!Array.isArray(child.dailyCompleted[today])) {
-        child.dailyCompleted[today] = [];
-      }
-
-      const alreadyDoneToday = child.dailyCompleted[today].includes(exercise.id);
-      if (!alreadyDoneToday) {
-        child.dailyCompleted[today].push(exercise.id);
-      }
-
-      // Add to session history log with timestamp
-      if (!Array.isArray(child.history)) child.history = [];
-      child.history.unshift({
-        exerciseId: exercise.id,
-        title: exercise.title,
-        emoji: exercise.emoji,
-        timestamp: new Date().toISOString()
-      });
-      if (child.history.length > 50) child.history.pop();
-
-      saveAppData();
-      refreshAllUI();
-
-      const allDone = EXERCISES.every(ex => child.dailyCompleted[today].includes(ex.id));
-      if (allDone && !alreadyDoneToday) {
-        showPersonalizedToast(MESSAGES.allDone, 'bg-gradient-to-r from-sunny to-coral text-white');
-        playCelebrationChime();
-        launchConfetti(140);
-      } else {
-        showPersonalizedToast(MESSAGES.exerciseComplete, 'bg-gradient-to-r from-tealio to-ocean text-white');
-        playCelebrationChime();
-        launchConfetti(85);
-      }
+    function markExerciseCompleteManual() {
+      pauseTimer();
+      const ex = EXERCISES[currentExerciseIndex];
+      currentRep = ex.reps;
+      timeRemaining = ex.holdSeconds;
+      renderRepDots();
+      updateTimerUI();
+      recordExerciseCompletion(ex.id);
     }
 
     /**
      * =========================================================================
-     * PERSONALIZED ENCOURAGEMENT TOASTS
+     * ENCOURAGING TOASTS
      * =========================================================================
      */
-    function showPersonalizedToast(messageArray, colorClasses) {
-      const child = getActiveChild();
-      const name = child ? child.name : 'superstar';
-      const template = messageArray[Math.floor(Math.random() * messageArray.length)];
-      showToast(template.replace('{name}', name), colorClasses);
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
     }
 
     function showToast(message, colorClasses = 'bg-ocean text-white') {
@@ -1357,6 +972,7 @@
       toast.className = `toast-enter px-4 py-3 rounded-2xl shadow-lg font-display font-bold text-base sm:text-lg ${colorClasses} flex items-center gap-2`;
       toast.textContent = message;
 
+      // Keep max 2 toasts visible so screen stays uncluttered
       while (container.children.length >= 2) {
         container.removeChild(container.firstChild);
       }
@@ -1387,7 +1003,7 @@
     window.addEventListener('resize', resizeConfettiCanvas);
     resizeConfettiCanvas();
 
-    function launchConfetti(count = 85) {
+    function launchConfetti(count = 80) {
       const colors = ['#FFD166', '#FF6B6B', '#06D6A0', '#118AB2', '#A855F7', '#F472B6'];
       for (let i = 0; i < count; i++) {
         confettiParticles.push({
@@ -1396,13 +1012,15 @@
           w: 7 + Math.random() * 6,
           h: 10 + Math.random() * 6,
           color: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 4.5,
+          vx: (Math.random() - 0.5) * 4,
           vy: 3 + Math.random() * 5,
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.2
         });
       }
-      if (!confettiAnimId) animateConfetti();
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
     }
 
     function animateConfetti() {
@@ -1411,7 +1029,7 @@
         p.x += p.vx;
         p.y += p.vy;
         p.rot += p.vRot;
-        p.vy += 0.08;
+        p.vy += 0.08; // gentle gravity
 
         confettiCtx.save();
         confettiCtx.translate(p.x, p.y);
@@ -1433,11 +1051,18 @@
 
     /**
      * =========================================================================
-     * MY PROGRESS MODAL (PER CHILD + MONTH NAVIGATION)
+     * HEADER STATS & PROGRESS MODAL
      * =========================================================================
      */
+    function updateHeaderStats() {
+      const today = getTodayKey();
+      const doneToday = Array.isArray(progressData[today]) ? progressData[today].length : 0;
+      document.getElementById('todayStarsCount').textContent = doneToday;
+      document.getElementById('totalExercisesCount').textContent = EXERCISES.length;
+      document.getElementById('headerStreakCount').textContent = calculateStreak();
+    }
+
     function openProgressModal() {
-      calendarViewDate = new Date();
       hideClearConfirm();
       renderProgressModal();
       document.getElementById('progressModal').classList.remove('hidden');
@@ -1447,36 +1072,20 @@
       document.getElementById('progressModal').classList.add('hidden');
     }
 
-    function changeCalendarMonth(delta) {
-      calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
-      renderProgressCalendar();
-    }
-
     function renderProgressModal() {
-      const child = getActiveChild();
-      if (!child) return;
+      const dates = Object.keys(progressData).filter(d => Array.isArray(progressData[d]) && progressData[d].length > 0);
+      const totalDays = dates.length;
+      const totalExercises = dates.reduce((sum, d) => sum + progressData[d].length, 0);
 
-      document.getElementById('progressModalAvatar').textContent = child.avatar;
-      document.getElementById('progressModalTitle').textContent = `${child.name}'s Progress`;
+      document.getElementById('modalStreak').textContent = calculateStreak();
+      document.getElementById('modalTotalDays').textContent = totalDays;
+      document.getElementById('modalTotalExercises').textContent = totalExercises;
 
-      const today = getTodayKey();
-      const doneToday = Array.isArray(child.dailyCompleted[today]) ? child.dailyCompleted[today].length : 0;
-
-      document.getElementById('modalStreak').textContent = getChildStreak(child);
-      document.getElementById('modalTotalStars').textContent = getChildTotalStars(child);
-      document.getElementById('modalTodayDone').textContent = `${doneToday}/${EXERCISES.length}`;
-
-      renderProgressCalendar();
-      renderActivityLog(child);
-    }
-
-    function renderProgressCalendar() {
-      const child = getActiveChild();
-      if (!child) return;
-
-      const year = calendarViewDate.getFullYear();
-      const month = calendarViewDate.getMonth();
-      const monthName = calendarViewDate.toLocaleString('default', { month: 'long' });
+      // Render Current Month Calendar
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const monthName = now.toLocaleString('default', { month: 'long' });
       document.getElementById('calendarMonthTitle').textContent = `${monthName} ${year}`;
 
       const firstDayOfWeek = new Date(year, month, 1).getDay();
@@ -1486,13 +1095,14 @@
       const grid = document.getElementById('calendarGrid');
       grid.innerHTML = '';
 
+      // Leading empty cells
       for (let i = 0; i < firstDayOfWeek; i++) {
         grid.appendChild(document.createElement('div'));
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
         const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const count = Array.isArray(child.dailyCompleted[key]) ? child.dailyCompleted[key].length : 0;
+        const count = Array.isArray(progressData[key]) ? progressData[key].length : 0;
         const isToday = key === todayKey;
 
         const cell = document.createElement('div');
@@ -1509,35 +1119,34 @@
         `;
         grid.appendChild(cell);
       }
-    }
 
-    function renderActivityLog(child) {
+      // Render Recent History Log
       const historyEl = document.getElementById('historyLogList');
-      const items = Array.isArray(child.history) ? child.history : [];
+      const sortedDates = [...dates].sort((a, b) => b.localeCompare(a));
 
-      if (items.length === 0) {
+      if (sortedDates.length === 0) {
         historyEl.innerHTML = `
           <div class="text-center py-6 bg-slate-50 rounded-2xl text-slate-500 text-sm font-semibold">
-            No exercises logged yet for ${escapeHtml(child.name)}. Finish an exercise to earn your first star! 🌟
+            No exercises logged yet. Finish an exercise to earn your first star! 🌟
           </div>
         `;
-        return;
-      }
-
-      historyEl.innerHTML = items.slice(0, 20).map(item => {
-        const dt = new Date(item.timestamp);
-        const dateStr = dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-        const timeStr = dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-        return `
-          <div class="bg-slate-50 border border-slate-100 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 font-bold text-slate-700 text-sm">
-              <span class="text-lg">${item.emoji}</span>
-              <span>${escapeHtml(item.title)}</span>
+      } else {
+        historyEl.innerHTML = sortedDates.slice(0, 14).map(dateKey => {
+          const exIds = progressData[dateKey];
+          const names = exIds.map(id => {
+            const found = EXERCISES.find(e => e.id === id);
+            return found ? `${found.emoji} ${found.name}` : id;
+          });
+          return `
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-bold text-slate-700 text-sm">${dateKey}</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${names.map(n => `<span class="text-xs font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-lg text-slate-600">${n}</span>`).join('')}
+              </div>
             </div>
-            <span class="text-xs font-bold text-slate-400 shrink-0">${dateStr} • ${timeStr}</span>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
     }
 
     function showClearConfirm() {
@@ -1550,16 +1159,15 @@
       document.getElementById('clearDataConfirm').classList.add('hidden');
     }
 
-    function clearActiveChildProgress() {
-      const child = getActiveChild();
-      if (!child) return;
-      child.dailyCompleted = {};
-      child.history = [];
-      saveAppData();
+    function clearAllProgress() {
+      progressData = {};
+      saveProgress();
       hideClearConfirm();
-      refreshAllUI();
+      updateHeaderStats();
+      renderExerciseTabs();
+      renderCurrentExerciseDoneState();
       renderProgressModal();
-      showToast(`Fresh start for ${child.name}! 🌟`, 'bg-slate-700 text-white');
+      showToast('Progress cleared! Fresh start 🌟', 'bg-slate-700 text-white');
     }
 
     /**
@@ -1568,13 +1176,8 @@
      * =========================================================================
      */
     window.onload = function () {
-      if (appData.children.length === 0) {
-        selectExercise(0);
-        openWelcomeModal();
-      } else {
-        refreshAllUI();
-        selectExercise(0);
-      }
+      updateHeaderStats();
+      selectExercise(0);
     };
   </script>
 </body>
