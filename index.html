@@ -1096,11 +1096,12 @@
   </div>
 </div>
 
+<script src="firebase-config.js"></script>
 <script>
 /* ============================================================================
-   1. OPTIONAL FIREBASE CONFIG (Paste your Firebase Web App config below)
+   1. OPTIONAL FIREBASE CONFIG (loaded from firebase-config.js) (Paste your Firebase Web App config below)
    ============================================================================ */
-const FIREBASE_CONFIG = {
+const FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
   apiKey: "",
   authDomain: "",
   projectId: "",
@@ -2317,7 +2318,7 @@ function renderSyncModal() {
   const migBox = document.getElementById("migrationBox");
 
   if (!isFirebaseConfigured()) {
-    statusBox.innerHTML = `<strong>Local Device Storage Active</strong><br/><span style="color:var(--muted);">To enable Google Sign-In &amp; cross-device sync, paste your Firebase Web App config into <code>FIREBASE_CONFIG</code> inside <code>index.html</code>.</span>`;
+    statusBox.innerHTML = `<strong>Local Device Storage Active</strong><br/><span style="color:var(--muted);">To enable Google Sign-In &amp; cross-device sync, add your Firebase Web App config to <code>firebase-config.js</code> in your repo root (<code>window.FIREBASE_CONFIG = { ... };</code>).</span>`;
     authActions.innerHTML = "";
     migBox.style.display = "none";
     return;
